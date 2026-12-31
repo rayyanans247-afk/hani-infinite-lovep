@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFF0F3" />
+  <title>An Infinite Love Letter — For Hani, From Rayyan</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #FFFDF9;
+      --blush: #FFF0F3;
+      --blush-deep: #FBE0E6;
+      --rose-gold: #D49A9A;
+      --rose-muted: #C97A8E;
+      --rose-soft: #E8A5B5;
+      --burgundy: #4A1C2A;
+      --burgundy-soft: #6E3446;
+      --gold-shimmer: #D4AF7A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF4F6 35%, #FFEFF3 65%, #FFFDF9 100%);
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--burgundy);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF3F6 50%, #FFFDF9 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      min-height: 100svh;
+    }
+
+    /* Typography helpers */
+    .font-serif-luxury { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-ui { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+
+    /* Ambient Canvas Layer */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphic Header */
+    .glass-header {
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 154, 154, 0.28);
+      box-shadow: 0 4px 24px rgba(74, 28, 42, 0.04);
+    }
+
+    /* Luxury Hero Card */
+    .envelope-card {
+      background: linear-gradient(160deg, rgba(255, 253, 249, 0.96) 0%, rgba(255, 240, 243, 0.92) 100%);
+      border: 1px solid rgba(212, 154, 154, 0.45);
+      box-shadow:
+        0 20px 60px rgba(74, 28, 42, 0.08),
+        0 4px 16px rgba(201, 122, 142, 0.12),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.65),
+        inset 0 0 0 7px rgba(232, 165, 181, 0.3);
+      position: relative;
+    }
+
+    /* Beating Heart Animation */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    /* Gentle Float / Bounce for Scroll Prompt */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+    .animate-float-down {
+      animation: floatDown 2s ease-in-out infinite;
+    }
+
+    /* Love Note Card Styles */
+    .note-card {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .note-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Style 1: Classic Ivory Card */
+    .card-classic {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(232, 165, 181, 0.45);
+      box-shadow: 0 12px 32px rgba(74, 28, 42, 0.055), 0 2px 8px rgba(201, 122, 142, 0.08);
+    }
+
+    /* Style 2: Blush Pink Highlight Banner */
+    .card-declaration {
+      background: linear-gradient(135deg, #FCE4EA 0%, #FFF0F3 50%, #F9D8E1 100%);
+      border: 1px solid rgba(201, 122, 142, 0.5);
+      box-shadow: 0 14px 36px rgba(201, 122, 142, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Style 3: Golden-Rose Shimmer Surprise Card */
+    .card-surprise {
+      background: linear-gradient(135deg, #FFF9F0 0%, #FFF0F3 48%, #FCEAD2 100%);
+      border: 1.5px solid rgba(212, 175, 122, 0.65);
+      box-shadow: 0 16px 40px rgba(212, 175, 122, 0.18), 0 4px 14px rgba(201, 122, 142, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-surprise::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.65) 50%,
+        transparent 80%
+      );
+      transform: rotate(22deg);
+      animation: shimmerSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0% { left: -70%; }
+      45%, 100% { left: 140%; }
+    }
+
+    /* Tap-to-reveal Surprise Box */
+    .surprise-cover {
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .surprise-content {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* Decorative Divider */
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(201, 122, 142, 0.45) 50%, transparent 100%);
+    }
+
+    /* Floating Burst Hearts on Tap */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: burstFly var(--dur, 1.1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Floating Action Buttons */
+    .fab-btn {
+      background: linear-gradient(135deg, #E8A5B5 0%, #C97A8E 100%);
+      box-shadow: 0 8px 24px rgba(201, 122, 142, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fab-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FBE0E6] selection:text-[#4A1C2A]">
+
+  <!-- Ambient 60fps Floating Hearts, Petals & Sparkles Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Glassmorphic Header -->
+  <header class="glass-header fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="font-script text-2xl sm:text-[26px] leading-none text-[#4A1C2A] tracking-wide pt-0.5">
+        Rayyan <span class="text-[#C97A8E] text-xl mx-0.5">♥</span> Hani
+      </span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div id="counterBadge" class="font-ui text-[11px] sm:text-xs font-medium text-[#6E3446] bg-[#FFF0F3]/90 border border-[#E8A5B5]/60 rounded-full px-3 py-1.5 shadow-sm flex items-center gap-1.5">
+        <span>💌</span>
+        <span id="readCountText">1 note read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Opening Screen (Hero Section, 100svh) -->
+  <main class="relative z-10 w-full">
+    <section id="hero" class="min-h-[100svh] w-full flex flex-col items-center justify-center px-5 pt-20 pb-10">
+      <div class="envelope-card w-full max-w-md sm:max-w-lg rounded-[2rem] px-7 py-12 sm:px-12 sm:py-14 text-center">
+        <!-- Corner tiny sparkles -->
+        <span class="absolute top-5 left-6 text-[#D4AF7A]/70 text-sm select-none">✦</span>
+        <span class="absolute top-5 right-6 text-[#D4AF7A]/70 text-sm select-none">✦</span>
+        <span class="absolute bottom-5 left-6 text-[#E8A5B5]/80 text-xs select-none">♥</span>
+        <span class="absolute bottom-5 right-6 text-[#E8A5B5]/80 text-xs select-none">♥</span>
+
+        <!-- Subtle Tag -->
+        <p class="font-ui uppercase tracking-[0.22em] text-[10px] sm:text-[11px] font-semibold text-[#C97A8E] mb-4">
+          An Infinite Love Letter
+        </p>
+
+        <!-- Beating Heart Icon -->
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#FFF0F3] to-[#FBE0E6] border border-[#E8A5B5]/60 shadow-inner mb-6 animate-heartbeat">
+          <svg class="w-8 h-8 text-[#C97A8E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-serif-luxury font-semibold text-[32px] sm:text-[40px] leading-[1.18] text-[#4A1C2A] mb-5">
+          Hey Hani, I made something for you...
+        </h1>
+
+        <!-- Ornamental Line -->
+        <div class="ornament-line w-28 mx-auto mb-5"></div>
+
+        <!-- Subtitle -->
+        <p class="font-serif-luxury italic text-xl sm:text-2xl leading-relaxed text-[#6E3446] mb-7">
+          Before you leave, scroll a little. I have a lot to tell you.
+        </p>
+
+        <!-- Soft Signature -->
+        <p class="font-script text-3xl sm:text-[34px] text-[#C97A8E] mb-2">
+          — Always yours, Rayyan
+        </p>
+        <p class="font-ui text-[10px] tracking-[0.18em] uppercase text-[#C97A8E]/75">
+          Love notes: ∞
+        </p>
+      </div>
+
+      <!-- Animated Scroll Prompt -->
+      <a href="#notes-start" class="mt-9 flex flex-col items-center gap-2 text-[#C97A8E] animate-float-down no-underline group">
+        <span class="font-ui text-xs font-medium tracking-[0.12em] uppercase text-[#6E3446]/80">
+          Scroll gently to begin
+        </span>
+        <span class="flex items-center justify-center w-9 h-9 rounded-full bg-white/80 border border-[#E8A5B5]/70 shadow-sm text-sm group-hover:scale-110 transition-transform">
+          ↓
+        </span>
+      </a>
+    </section>
+
+    <!-- Infinite Love Notes Feed -->
+    <section id="notes-start" class="w-full max-w-xl mx-auto px-4 sm:px-6 pb-8">
+      <div id="notesContainer" class="flex flex-col gap-6 sm:gap-7">
+        <!-- Love note cards are dynamically injected here infinitely -->
+      </div>
+
+      <!-- Sentinel for Automatic Infinite Scrolling (IntersectionObserver) -->
+      <div id="scrollSentinel" class="w-full py-10 flex flex-col items-center justify-center text-center gap-4">
+        <div class="flex items-center gap-2 text-[#C97A8E]/80 font-ui text-xs tracking-wide">
+          <span class="animate-pulse">♥</span>
+          <span>Writing more love notes for Hani...</span>
+          <span class="animate-pulse">♥</span>
+        </div>
+
+        <!-- Subtle manual fallback button -->
+        <button id="loadMoreBtn" type="button" class="font-ui text-xs font-medium text-[#6E3446] bg-white/85 hover:bg-[#FFF0F3] border border-[#E8A5B5]/70 rounded-full px-5 py-2.5 shadow-sm transition-all active:scale-95">
+          Load 20 more ♥
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Message -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 bg-[#4A1C2A]/92 text-[#FFFDF9] font-ui text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+    Rayyan felt that! ❤️
+  </div>
+
+  <!-- Back to Top Button (Appears after scrolling far down) -->
+  <button id="backToTopBtn" type="button" aria-label="Back to top" class="fixed bottom-6 left-5 z-40 w-11 h-11 rounded-full bg-white/90 border border-[#E8A5B5]/70 text-[#6E3446] shadow-md flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-[#FFF0F3] active:scale-90">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Floating Heart Shower Button (Bottom-Right) -->
+  <button id="hugBtn" type="button" aria-label="Send Rayyan a Hug" class="fab-btn fixed bottom-5 right-5 z-40 flex items-center gap-2 text-white rounded-full pl-4 pr-4.5 py-3 font-ui text-xs sm:text-sm font-medium">
+    <span class="text-base leading-none">💖</span>
+    <span class="hidden sm:inline">Send Rayyan a Hug</span>
+    <span class="sm:hidden">Hug</span>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. RICH CONTENT LIBRARY (100+ Unique Notes from Rayyan to Hani)
+       * ========================================================= */
+      const coreDeclarations = [
+        'I LOVE YOU HANI ❤️',
+        'I LOVE YOU MORE ❤️',
+        'I LOVE YOU ALWAYS ❤️',
+        'I LOVE YOU IN EVERY LIFETIME ❤️'
+      ];
+
+      const specialSurprises = [
+        "Still scrolling, Hani? That's how long I could spend telling you I love you.",
+        "Even forever isn't enough for you.",
+        "If you ever wonder how much I love you, just keep scrolling.",
+        "Surprise! You found another reason why I love you."
+      ];
+
+      const heartfeltMessages = [
+        "You are the calm in my loudest days and the brightest part of my quietest nights.",
+        "Every time I hear your name, my heart still does that little happy jump.",
+        "Hani, you didn't just steal my heart — you made it a better place to live.",
+        "If I could live every day twice, I would spend both times loving you.",
+        "Your smile is my favorite notification, my favorite view, and my favorite peace.",
+        "With you, even ordinary Tuesday evenings feel like something out of a dream.",
+        "I love the way you laugh when you're trying so hard to be serious.",
+        "No poem, no song, and no infinite scroll will ever finish explaining what you mean to me.",
+        "You are my first thought in the morning and the softest prayer in my heart at night.",
+        "Falling for you was effortless. Staying in love with you is my favorite choice every day.",
+        "Hani, you make the whole world feel gentler just by being in it.",
+        "I love the kindness you carry so quietly, even when nobody is watching.",
+        "Every version of my future that makes me smile has you standing right next to me.",
+        "You are the prettiest part of every memory I want to keep forever.",
+        "When you're happy, my whole soul feels lighter.",
+        "I still can't believe I get to call you mine in a universe this huge.",
+        "Even when we're miles apart, my heart knows the exact direction of yours.",
+        "Thank you for being so wonderfully, unapologetically, beautifully you.",
+        "I love you more than yesterday, less than tomorrow, and completely right now.",
+        "If love had a sound, it would sound like your laughter echoing in my head.",
+        "You are the answer to wishes I didn't even know how to put into words.",
+        "My favorite place in the entire world is wherever your hand is in mine.",
+        "Hani, you are my softest comfort and my bravest reason to dream bigger.",
+        "I love how you turn tiny moments into stories I want to tell forever.",
+        "You don't even have to try to be magic — you just are.",
+        "Every heartbeat of mine quietly spells out your name.",
+        "I promise to hold your heart as carefully as I hold my breath when you smile.",
+        "You are the best thing that ever happened to my ordinary little life.",
+        "I love the way your eyes light up when you talk about the things you adore.",
+        "Hani, you feel like home, even when I'm far away from everywhere I know.",
+        "Just in case nobody told you today: you are deeply, endlessly, completely loved.",
+        "I would choose you in a hundred lifetimes, in a hundred worlds, in any reality.",
+        "You are sweeter than my favorite song and warmer than winter sunshine.",
+        "Every time I look at you, I fall in love all over again.",
+        "I love your sleepy voice, your dramatic sighs, and your unstoppable charm.",
+        "You make me want to be the kind of man you always deserve, Hani.",
+        "There is a special kind of peace that only shows up when I talk to you.",
+        "If I had a flower for every time you made me smile, I could walk through a garden forever.",
+        "You are not just my favorite person — you are my favorite feeling.",
+        "Even on my hardest days, one message from you fixes more than you know.",
+        "I love the way you care so deeply, even about the smallest things.",
+        "Hani, you are the plot twist I never saw coming and the happy ending I want forever.",
+        "My heart learned a whole new language the day I met you.",
+        "I love you for your beauty, yes — but even more for your pure, golden soul.",
+        "You are the quiet miracle I thank God for every single night.",
+        "Playful reminder: you are officially stuck with me forever. No refunds, Hani.",
+        "Warning: loving you may cause uncontrollable smiling at my phone screen.",
+        "I love you when you're cute, when you're grumpy, when you're sleepy, and when you're all three.",
+        "If you're reading this, stop for one second and remember that Rayyan is crazy about you.",
+        "I don't need a million reasons to love you. Just one look at you is enough.",
+        "You are the warmth in my tea, the melody in my headphones, and the peace in my chest.",
+        "No matter how busy life gets, there is always, always space for you in my heart.",
+        "Hani, your existence alone makes this world noticeably prettier.",
+        "I love how we can talk about nothing for hours and it still feels like everything.",
+        "You are the only person I want to tell my good news to first — and my bad news too.",
+        "Every star in the sky has nothing on the sparkle in your eyes.",
+        "I love you in the big moments, and I love you even more in the tiny, quiet ones.",
+        "Forever feels way too short when I think about spending it with you.",
+        "You are my safe place, my best friend, and the love of my life.",
+        "If I could wrap you in a hug through this screen right now, I wouldn't let go for hours.",
+        "Hani, thank you for trusting me with your heart. I will treasure it always.",
+        "I love your mind, your heart, your laugh, your voice — every single detail of you.",
+        "Even when I'm annoying you, know that I'm doing it with maximum love.",
+        "You are the dream I never want to wake up from.",
+        "My love for you doesn't have an off switch, a limit, or an expiration date.",
+        "Hani, you are proof that angels don't always have wings — sometimes they just have your smile.",
+        "Whenever you doubt yourself, borrow my eyes for a second and see how extraordinary you are.",
+        "I want to hold your hand through every season, every storm, and every sunny morning.",
+        "You make love feel easy, gentle, and infinitely worth it.",
+        "I love you beyond words, beyond distance, and beyond time.",
+        "Just you and me against the world? Honestly, the world doesn't stand a chance.",
+        "Hani, you are my favorite 'what if' that turned into the best 'thank goodness'.",
+        "Your happiness is honestly one of my top priorities in life.",
+        "I love you more than pizza, sleep, and winning arguments combined. And that's saying a lot.",
+        "Every love song suddenly makes sense the moment I think of you.",
+        "Thank you for bringing so much color into my black-and-white days.",
+        "I could sit beside you in complete silence and still feel like the luckiest guy alive.",
+        "You are delicate like a rose petal and strong like the dawn.",
+        "Hani, you've ruined everyone else for me — because nobody comes close to you.",
+        "I love the way you say my name. It makes me feel like I belong somewhere.",
+        "If my heart had a gallery, every single frame would be a memory of you.",
+        "You are my daily reminder that good things truly happen to those who wait.",
+        "Here's to a thousand late-night talks and a million shared laughs with you.",
+        "Hani, I'm so proud of the person you are and everything you're becoming.",
+        "I love you endlessly — not just today, not just this year, but for all my tomorrows.",
+        "Even this infinite website couldn't hold all the feelings I have for you.",
+        "You are the gentle breeze on a warm evening and the cozy blanket on a cold night.",
+        "My favorite hobby? Thinking about you and smiling like an idiot.",
+        "Hani, you are my heart's favorite melody.",
+        "I promise to never stop choosing you, never stop cherishing you, and never stop telling you I love you.",
+        "You are the softest part of my life and the sweetest part of my story.",
+        "If I ever write a book about my life, you'll be on every single page.",
+        "Nothing makes me feel richer than having your love.",
+        "Hani, you are breathtaking in a way that goes way deeper than looks.",
+        "I love you with every piece of me, today and always.",
+        "Keep scrolling if you want — I'll be right here loving you on the next card too.",
+        "You are my sunshine, my moonlight, and every little spark in between.",
+        "Every time we say goodbye, I immediately start counting down until the next hello.",
+        "Thank you for loving me the way you do, Hani. It means everything to me.",
+        "From Rayyan, with a heart that belongs completely and forever to Hani."
+      ];
+
+      // Procedural template pieces for endless fresh variety after 100+ notes
+      const tplOpeners = [
+        "Every single day,",
+        "In every quiet moment,",
+        "No matter how far we are,",
+        "Honestly, Hani,",
+        "Between you and me,",
+        "Even a hundred years from now,",
+        "Every time I close my eyes,",
+        "Without a single doubt,"
+      ];
+      const tplMiddles = [
+        "my heart chooses you",
+        "I fall in love with your soul",
+        "I am grateful that you are mine",
+        "your smile brings me pure peace",
+        "I wish I could hold your hand",
+        "you are my favorite thought",
+        "my love for you grows deeper"
+      ];
+      const tplEndings = [
+        "more than words could ever hold. ❤️",
+        "in ways I never knew were possible.",
+        "all over again, just like the first time.",
+        "and nothing in this world could change that.",
+        "across every lifetime we'll ever live.",
+        "with every beat of my heart, forever.",
+        "because you are my whole world, Hani."
+      ];
+
+      const milestoneMessages = {
+        25: "You just passed 25 love notes, Hani! And Rayyan's heart is still overflowing with things to tell you.",
+        50: "You just scrolled past 50 love notes, and Rayyan is still only getting started. ✨",
+        75: "75 notes down, infinity to go. Thank you for staying this long, my love.",
+        100: "100 LOVE NOTES! You really scrolled through a hundred pieces of my heart, Hani. I love you beyond measure. ❤️",
+        150: "150 notes! At this point, it's official: you love reading my love as much as I love giving it to you.",
+        200: "200 notes, Hani! And I still haven't run out of ways to say I love you."
+      };
+
+      const toastMessages = [
+        "Rayyan felt that! ❤️",
+        "Sending you the biggest hug, Hani! 🤗",
+        "My heart just smiled! 💖",
+        "Caught your hug, Hani! Sending 100 kisses back. 😘",
+        "Forever yours, Rayyan. ♥"
+      ];
+
+      /* =========================================================
+       * 2. STATE & DOM REFERENCES
+       * ========================================================= */
+      let noteCount = 0;
+      let readCount = 1;
+      let shuffledPool = [];
+      let isLoading = false;
+
+      const notesContainer = document.getElementById('notesContainer');
+      const scrollSentinel = document.getElementById('scrollSentinel');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      const readCountText = document.getElementById('readCountText');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const hugBtn = document.getElementById('hugBtn');
+      const toast = document.getElementById('toast');
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function getNextHeartfeltMessage() {
+        if (shuffledPool.length === 0) {
+          shuffledPool = shuffle(heartfeltMessages);
+        }
+        // After the first full pass, occasionally blend in procedural templates
+        if (noteCount > heartfeltMessages.length && Math.random() < 0.35) {
+          const o = tplOpeners[Math.floor(Math.random() * tplOpeners.length)];
+          const m = tplMiddles[Math.floor(Math.random() * tplMiddles.length)];
+          const e = tplEndings[Math.floor(Math.random() * tplEndings.length)];
+          return `${o} ${m} ${e}`;
+        }
+        return shuffledPool.pop();
+      }
+
+      function updateReadCounter(num) {
+        if (num > readCount) {
+          readCount = num;
+          readCountText.textContent = readCount === 1
+            ? '1 note read'
+            : `${readCount} notes read`;
+        }
+      }
+
+      /* =========================================================
+       * 3. INTERSECTION OBSERVER (Reveal Animations + Read Counter)
+       * ========================================================= */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.classList.add('visible');
+            const idx = parseInt(el.dataset.noteIndex || '0', 10);
+            if (idx) updateReadCounter(idx);
+            revealObserver.unobserve(el);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.12
+      });
+
+      /* =========================================================
+       * 4. CARD FACTORY (Classic, Blush Declaration, Shimmer Surprise)
+       * ========================================================= */
+      function createNoteCard(index) {
+        const wrapper = document.createElement('article');
+        wrapper.className = 'note-card w-full';
+        wrapper.dataset.noteIndex = String(index);
+
+        // Determine card style & content
+        const isMilestone = Boolean(milestoneMessages[index]);
+        const isSpecialSurprise = !isMilestone && (index === 8 || index === 18 || index === 32 || index === 44 || (index > 44 && index % 17 === 0));
+        const isDeclaration = !isMilestone && !isSpecialSurprise && (index % 5 === 0);
+
+        // Subtle decorative divider above note (except very first)
+        const dividerHTML = index > 1
+          ? `<div class="flex items-center justify-center gap-3 mb-5 opacity-75">
+               <span class="ornament-line w-12 sm:w-16"></span>
+               <span class="font-ui text-[10px] tracking-[0.2em] uppercase text-[#C97A8E]">Note #${index}</span>
+               <span class="ornament-line w-12 sm:w-16"></span>
+             </div>`
+          : `<div class="flex items-center justify-center gap-3 mb-5 opacity-80">
+               <span class="ornament-line w-12 sm:w-16"></span>
+               <span class="font-ui text-[10px] tracking-[0.2em] uppercase text-[#C97A8E]">Note #1 • For Hani</span>
+               <span class="ornament-line w-12 sm:w-16"></span>
+             </div>`;
+
+        if (isMilestone) {
+          wrapper.innerHTML = `
+            ${dividerHTML}
+            <div class="card-surprise rounded-[1.75rem] px-6 py-8 sm:px-9 sm:py-10 text-center">
+              <div class="inline-flex items-center gap-1.5 font-ui text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A87A3F] bg-white/80 border border-[#D4AF7A]/50 rounded-full px-3.5 py-1 mb-4 shadow-sm">
+                <span>✨</span> Milestone #${index}
+              </div>
+              <p class="font-serif-luxury font-semibold text-2xl sm:text-[28px] leading-snug text-[#4A1C2A]">
+                ${milestoneMessages[index]}
+              </p>
+              <p class="font-script text-2xl text-[#C97A8E] mt-4">— Rayyan ♥</p>
+            </div>
+          `;
+        } else if (isSpecialSurprise) {
+          const surpriseText = specialSurprises[index % specialSurprises.length];
+          wrapper.innerHTML = `
+            ${dividerHTML}
+            <div class="card-surprise rounded-[1.75rem] px-6 py-8 sm:px-9 sm:py-10 text-center">
+              <div class="surprise-cover flex flex-col items-center justify-center gap-2 py-2" role="button" tabindex="0" aria-label="Tap to open surprise">
+                <span class="text-2xl">✨</span>
+                <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-[#A87A3F]">
+                  Tap to open surprise ✨
+                </span>
+                <span class="font-serif-luxury italic text-base text-[#6E3446]/80">
+                  A secret note from Rayyan
+                </span>
+              </div>
+              <div class="surprise-content hidden opacity-0 translate-y-2">
+                <div class="inline-flex items-center gap-1 font-ui text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A87A3F] bg-white/80 border border-[#D4AF7A]/50 rounded-full px-3 py-1 mb-3">
+                  <span>✨</span> Special Surprise
+                </div>
+                <p class="font-serif-luxury font-semibold text-2xl sm:text-[27px] leading-snug text-[#4A1C2A]">
+                  "${surpriseText}"
+                </p>
+              </div>
+            </div>
+          `;
+          const cover = wrapper.querySelector('.surprise-cover');
+          const content = wrapper.querySelector('.surprise-content');
+          const openSurprise = (e) => {
+            if (e) e.stopPropagation();
+            cover.classList.add('hidden');
+            content.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              content.classList.remove('opacity-0', 'translate-y-2');
+            });
+            const rect = wrapper.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+          };
+          cover.addEventListener('click', openSurprise);
+          cover.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') openSurprise(e);
+          });
+        } else if (isDeclaration) {
+          const phrase = coreDeclarations[Math.floor(index / 5) % coreDeclarations.length];
+          wrapper.innerHTML = `
+            ${dividerHTML}
+            <div class="card-declaration rounded-[1.75rem] px-6 py-9 sm:px-10 sm:py-11 text-center">
+              <p class="font-serif-luxury font-bold tracking-[0.04em] text-[26px] sm:text-[32px] leading-tight text-[#4A1C2A]">
+                ${phrase}
+              </p>
+              <div class="mt-3 text-[#C97A8E] text-xs tracking-[0.35em] select-none">♥ ♥ ♥</div>
+            </div>
+          `;
+        } else {
+          const message = getNextHeartfeltMessage();
+          wrapper.innerHTML = `
+            ${dividerHTML}
+            <div class="card-classic rounded-[1.75rem] px-7 py-8 sm:px-10 sm:py-9 text-center">
+              <p class="font-serif-luxury text-[22px] sm:text-[26px] leading-[1.45] text-[#4A1C2A] font-medium">
+                "${message}"
+              </p>
+              <div class="mt-4 flex items-center justify-center gap-2 text-[#E8A5B5]">
+                <span class="text-xs">♥</span>
+              </div>
+            </div>
+          `;
+        }
+
+        return wrapper;
+      }
+
+      /* =========================================================
+       * 5. INFINITE BATCH APPENDER (20 new notes every time)
+       * ========================================================= */
+      function appendNotesBatch(count = 20) {
+        if (isLoading) return;
+        isLoading = true;
+
+        const fragment = document.createDocumentFragment();
+        const created = [];
+
+        for (let i = 0; i < count; i++) {
+          noteCount += 1;
+          const card = createNoteCard(noteCount);
+          fragment.appendChild(card);
+          created.push(card);
+        }
+
+        notesContainer.appendChild(fragment);
+        created.forEach((el) => revealObserver.observe(el));
+
+        isLoading = false;
+      }
+
+      // Automatic Infinite Scroll Sentinel (~450px before bottom)
+      const sentinelObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            appendNotesBatch(20);
+          }
+        });
+      }, {
+        rootMargin: '450px 0px',
+        threshold: 0
+      });
+
+      // Manual Fallback Button
+      loadMoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        appendNotesBatch(20);
+      });
+
+      /* =========================================================
+       * 6. INTERACTIVE DELIGHT: Heart Bursts, Hug Button & Toast
+       * ========================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      const burstSymbols = ['♥', '💖', '💕', '✨', '💗', '♡'];
+      const burstColors = ['#C97A8E', '#E8A5B5', '#D4AF7A', '#F48FB1', '#B85C75'];
+
+      function spawnHeartBurst(x, y, count = 6) {
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.className = 'burst-heart';
+          span.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+          span.style.left = `${x}px`;
+          span.style.top = `${y}px`;
+          span.style.color = burstColors[Math.floor(Math.random() * burstColors.length)];
+          span.style.fontSize = `${14 + Math.random() * 14}px`;
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 42 + Math.random() * 75;
+          span.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          span.style.setProperty('--dy', `${Math.sin(angle) * dist - 35}px`);
+          span.style.setProperty('--rot', `${(Math.random() - 0.5) * 70}deg`);
+          span.style.setProperty('--dur', `${0.85 + Math.random() * 0.5}s`);
+
+          document.body.appendChild(span);
+          span.addEventListener('animationend', () => span.remove(), { once: true });
+        }
+      }
+
+      // Tap / Click anywhere to burst tiny pink & gold hearts
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, .surprise-cover')) return;
+        spawnHeartBurst(e.clientX, e.clientY, 5);
+      });
+
+      // Floating "Send Rayyan a Hug" Heart Shower Button
+      hugBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = hugBtn.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top, 16);
+
+        // Joyful extra mini-shower across the lower screen
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            spawnHeartBurst(
+              window.innerWidth * (0.2 + Math.random() * 0.6),
+              window.innerHeight * (0.45 + Math.random() * 0.35),
+              8
+            );
+          }, i * 140);
+        }
+
+        const msg = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+        showToast(msg);
+      });
+
+      // Back to Top Button Visibility & Action
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 900) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.add('opacity-100');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.remove('opacity-100');
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* =========================================================
+       * 7. LIGHTWEIGHT 60FPS AMBIENT CANVAS (Hearts, Bokeh, Sparkles)
+       * ========================================================= */
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0;
+      let ch = 0;
+      const particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        canvas.style.width = `${cw}px`;
+        canvas.style.height = `${ch}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(randomY = false) {
+        const rand = Math.random();
+        const type = rand < 0.42 ? 'heart' : (rand < 0.78 ? 'bokeh' : 'sparkle');
+        return {
+          type,
+          x: Math.random() * cw,
+          y: randomY ? Math.random() * ch : ch + 20,
+          size: type === 'bokeh' ? (10 + Math.random() * 24) : (type === 'heart' ? (8 + Math.random() * 10) : (2 + Math.random() * 3.5)),
+          speedY: 0.25 + Math.random() * 0.55,
+          swaySpeed: 0.008 + Math.random() * 0.015,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: type === 'bokeh' ? (0.08 + Math.random() * 0.14) : (0.18 + Math.random() * 0.28),
+          color: rand < 0.5 ? '#E8A5B5' : (rand < 0.85 ? '#C97A8E' : '#D4AF7A')
+        };
+      }
+
+      function drawHeart(x, y, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.45, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.45, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        const count = cw < 640 ? 28 : 42;
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(true));
+        }
+      }
+
+      function animateAmbient() {
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.speedY;
+          p.swayPhase += p.swaySpeed;
+          const x = p.x + Math.sin(p.swayPhase) * 18;
+
+          if (p.y < -40) {
+            particles[i] = createParticle(false);
+            continue;
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+
+          if (p.type === 'heart') {
+            drawHeart(x, p.y, p.size);
+          } else if (p.type === 'bokeh') {
+            ctx.beginPath();
+            ctx.arc(x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animateAmbient);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        initParticles();
+        animateAmbient();
+
+        // Load initial batch of 20 notes and start infinite observer
+        appendNotesBatch(20);
+        sentinelObserver.observe(scrollSentinel);
+      });
+    })();
+  </script>
+</body>
+</html>
